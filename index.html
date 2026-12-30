@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="Sumit — Student, learning web development and digital skills.">
+  <title>Sumit | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --panel: #141417;
+      --panel-2: #1b1b20;
+      --gold: #d8ad55;
+      --gold-light: #f2d38a;
+      --text: #f5f2eb;
+      --muted: #aaa6a0;
+      --line: rgba(216,173,85,.22);
+      --max: 1100px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif; line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(11,11,13,.88);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: .08em; }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 26px; align-items: center; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover, .nav-links a:focus { color: var(--gold-light); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 8px 12px; border-radius: 9px; font-size: 1.1rem; }
+    .hero { min-height: 78vh; display: grid; align-items: center; padding: 80px 0 70px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; width: 440px; height: 440px; border-radius: 50%;
+      right: -130px; top: 20px; background: radial-gradient(circle, rgba(216,173,85,.16), transparent 68%);
+      pointer-events: none;
+    }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .2em; font-size: .78rem; font-weight: 700; }
+    h1 { font-size: clamp(3.4rem, 9vw, 6.7rem); line-height: .98; margin: 18px 0; letter-spacing: -.055em; }
+    h1 span { color: var(--gold); }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.18rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 12px 20px; border-radius: 9px; border: 1px solid var(--gold); font-weight: 700; transition: .2s; }
+    .btn.primary { background: var(--gold); color: #17130b; }
+    .btn.secondary { color: var(--gold-light); background: transparent; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(216,173,85,.12); }
+    section { padding: 76px 0; scroll-margin-top: 80px; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(2rem, 5vw, 3rem); margin: 5px 0; letter-spacing: -.035em; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .card { background: linear-gradient(145deg, var(--panel), #101013); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+    .card p { color: var(--muted); margin-bottom: 0; }
+    .highlight { color: var(--gold-light); }
+    .quick-facts { display: grid; gap: 15px; }
+    .fact { padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+    .fact:last-child { border: 0; padding: 0; }
+    .fact small { display: block; color: var(--muted); }
+    .fact strong { color: var(--gold-light); font-size: 1.05rem; }
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill { min-height: 145px; }
+    .skill-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(216,173,85,.12); color: var(--gold); font-weight: 800; margin-bottom: 14px; }
+    .skill h3, .project h3 { margin: 0 0 5px; }
+    .skill p, .project p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .project-tag { display: inline-block; color: var(--gold); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+    .project { min-height: 190px; }
+    .contact { text-align: center; background: radial-gradient(ellipse at center, rgba(216,173,85,.09), transparent 65%); }
+    .contact .card { max-width: 720px; margin: auto; }
+    .contact p { color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+    @media (max-width: 720px) {
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; left: 20px; right: 20px; top: 66px; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; flex-direction: column; align-items: stretch; gap: 12px; }
+      .nav-links.open { display: flex; }
+      .about-grid, .skills, .projects { grid-template-columns: 1fr; }
+      .hero { min-height: 70vh; }
+      section { padding: 58px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav container" aria-label="मुख्य नेविगेशन">
+      <a class="logo" href="#home">SUMIT<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="मेन्यू खोलें" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div>
+        <div class="eyebrow">Welcome to my portfolio</div>
+        <h1>Hi, I'm <span>Sumit.</span></h1>
+        <p class="hero-copy">मैं एक कॉलेज स्टूडेंट हूँ और नई डिजिटल स्किल्स सीखने में रुचि रखता हूँ। अभी मैं वेब और टेक्नोलॉजी की दुनिया में अपना सफर शुरू कर रहा हूँ।</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">मेरे प्रोजेक्ट देखें</a>
+          <a class="btn secondary" href="#contact">संपर्क करें</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">A little about me</div><h2>About Me</h2><p>सीखना, बनाना और हर दिन बेहतर होना।</p></div>
+        <div class="about-grid">
+          <div class="card">
+            <h3>नमस्ते! मैं <span class="highlight">Sumit</span> हूँ।</h3>
+            <p>मैं एक कॉलेज स्टूडेंट हूँ और नई डिजिटल स्किल्स सीखने में रुचि रखता हूँ। मुझे वेब डेवलपमेंट में दिलचस्पी है और मैं धीरे-धीरे ऐसे प्रोजेक्ट बनाना चाहता हूँ जो उपयोगी, सुंदर और आसान हों।</p>
+            <p>यह मेरी सीखने की यात्रा और मेरे काम को दिखाने वाली व्यक्तिगत वेबसाइट है।</p>
+          </div>
+          <div class="card quick-facts">
+            <div class="fact"><small>Currently</small><strong>College Student</strong></div>
+            <div class="fact"><small>Learning</small><strong>Web Development</strong></div>
+            <div class="fact"><small>Mindset</small><strong>Learn • Create • Improve</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">What I'm learning</div><h2>My Skills</h2><p>मेरी वर्तमान रुचि और सीखने की दिशा।</p></div>
+        <div class="skills">
+          <article class="card skill"><div class="skill-icon">W</div><h3>Web Development</h3><p>वेबसाइट बनाना और वेब टेक्नोलॉजी सीखना।</p></article>
+          <article class="card skill"><div class="skill-icon">H</div><h3>HTML & CSS</h3><p>वेब पेज की संरचना और डिजाइन की शुरुआत।</p></article>
+          <article class="card skill"><div class="skill-icon">JS</div><h3>JavaScript</h3><p>वेबसाइट को इंटरैक्टिव बनाने की दिशा में सीखना।</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">My work</div><h2>Projects</h2><p>यहाँ अपने बनाए हुए प्रोजेक्ट जोड़ें।</p></div>
+        <div class="projects">
+          <article class="card project"><span class="project-tag">Project 01</span><h3>Personal Portfolio</h3><p>मेरी पहली व्यक्तिगत वेबसाइट — इसी वेबसाइट का प्रोजेक्ट।</p></article>
+          <article class="card project"><span class="project-tag">Coming Soon</span><h3>Your Next Project</h3><p>जब आप नया प्रोजेक्ट बनाएँ, उसका नाम और विवरण यहाँ लिखें।</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Get in touch</div><h2>Contact Me</h2><p>किसी प्रोजेक्ट या सीखने से जुड़ी बात के लिए संपर्क करें।</p></div>
+        <div class="card">
+          <h3>Let's connect.</h3>
+          <p>अपना ईमेल पता जोड़ने के बाद नीचे दिए बटन से लोग आपसे संपर्क कर पाएँगे।</p>
+          <!-- नीचे YOUR_EMAIL@example.com को अपने सार्वजनिक काम वाले ईमेल से बदलें। -->
+          <a class="btn primary" href="mailto:YOUR_EMAIL@example.com?subject=Hello%20Sumit">Email Me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Sumit. All rights reserved.</span>
+      <span>Made with learning & curiosity ✦</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      });
+    });
+  </script>
+</body>
+</html>
